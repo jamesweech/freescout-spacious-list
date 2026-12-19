@@ -1,0 +1,125 @@
+/* =================================================================
+   Spacious List
+   Brings back the conversation list of FreeScout 1.8.255:
+   folder heading, the list as a rounded card with margins, taller rows.
+   Desktop only: the mobile list is left as is.
+   ================================================================= */
+
+/* The heading is hidden below 992px, so nothing changes on phones */
+@media (min-width: 992px) {
+    /* Folder heading */
+    .conv-table-title {
+        margin: 0 0 18px;
+    }
+
+    .conv-table-title h1 {
+        font-size: 26px;
+        letter-spacing: -0.02em;
+    }
+
+    /* Empty Trash / Delete All: back to the regular button size */
+    .conv-table-title .conv-table-action {
+        font-size: 14px;
+        line-height: 34px;
+        padding: 0 18px;
+    }
+}
+
+@media (min-width: 1001px) {
+    /* Padded page with the list as a rounded card */
+    .content-2col:has(.table-conversations):not(:has(#conv-layout)) {
+        padding: 28px 30px 32px;
+    }
+
+    /* The heading is shown in every folder */
+    .conv-table-caption {
+        display: table-caption;
+    }
+
+    .conv-table-caption-with-action {
+        padding: 8px 0;
+    }
+
+    /* The bulk actions bar is pinned to the right edge on scroll and is as wide
+       as the content: offset it by the page padding to keep it over the list. */
+    #conversations-bulk-actions.affix {
+        right: 30px;
+    }
+
+    .table.table-conversations thead th {
+        padding-top: 12px;
+        padding-bottom: 11px;
+    }
+
+    .content-2col .table-conversations {
+        border: 1px solid var(--fs-border);
+        border-radius: var(--fs-radius-lg);
+        box-shadow: var(--fs-shadow-sm);
+    }
+
+    /* Header and footer cells are transparent, round them anyway
+       to keep hover and selection inside the card */
+    .content-2col .table-conversations thead tr:first-child th:first-child {
+        border-top-left-radius: var(--fs-radius-lg);
+    }
+
+    .content-2col .table-conversations thead tr:first-child th:last-child {
+        border-top-right-radius: var(--fs-radius-lg);
+    }
+
+    .content-2col .table-conversations tfoot tr:last-child td:first-child {
+        border-bottom-left-radius: var(--fs-radius-lg);
+    }
+
+    .content-2col .table-conversations tfoot tr:last-child td:last-child {
+        border-bottom-right-radius: var(--fs-radius-lg);
+    }
+
+    /* Larger avatar */
+    .table-conversations td.conv-customer .conv-customer-avatar {
+        flex-basis: 36px;
+        font-size: 12px;
+        height: 36px;
+        width: 36px;
+    }
+
+    /* Taller rows */
+    .table-conversations td.conv-customer a {
+        padding-bottom: 19px;
+        padding-top: 19px;
+    }
+
+    .table-conversations td.conv-subject a {
+        padding-bottom: 15px;
+        padding-top: 15px;
+    }
+
+    /* The star lines up with the first line of the subject */
+    table.table-conversations td.conv-attachment {
+        padding-top: 14px;
+    }
+
+    /* Closed and Deleted: date with the user name below */
+    .table.table-conversations tr.has-date-actor td.conv-date a {
+        margin-top: 17px;
+    }
+}
+
+/* 992-1000px: the Deleted and Spam heading above the mobile list */
+@media (min-width: 992px) and (max-width: 1000px) {
+    .table-conversations .conv-table-caption-with-action {
+        padding: 30px 13px 0;
+    }
+}
+
+/* Narrow desktop, 1001-1180px: smaller page padding */
+@media (min-width: 1001px) and (max-width: 1180px) {
+    .content-2col:has(.table-conversations):not(:has(#conv-layout)) {
+        padding-left: 16px;
+        padding-right: 16px;
+    }
+
+    #conversations-bulk-actions.affix {
+        right: 16px;
+    }
+}

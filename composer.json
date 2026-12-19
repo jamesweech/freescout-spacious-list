@@ -1,0 +1,17 @@
+{
+    "name": "freescout/spaciouslist",
+    "description": "Roomier conversation list for FreeScout",
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Modules\\SpaciousList\\Providers\\SpaciousListServiceProvider"
+            ],
+            "aliases": {}
+        }
+    },
+    "autoload": {
+        "psr-4": {
+            "Modules\\SpaciousList\\": ""
+        }
+    }
+}

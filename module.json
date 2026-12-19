@@ -1,0 +1,26 @@
+{
+    "name": "Spacious List",
+    "alias": "spaciouslist",
+    "description": "Restores the roomier conversation list of FreeScout 1.8.255 for those who prefer it: folder heading, rounded card with margins, taller rows. Made on request; the standard compact list shows more conversations per screen.",
+    "version": "1.0.0",
+    "detailsUrl": "https://github.com/jamesweech/freescout-spacious-list",
+    "author": "James W",
+    "authorUrl": "https://github.com/jamesweech",
+    "requiredAppVersion": "1.8.256",
+    "license": "AGPL-3.0",
+    "keywords": [
+        "layout",
+        "design",
+        "conversations"
+    ],
+    "active": 0,
+    "order": 0,
+    "providers": [
+        "Modules\\SpaciousList\\Providers\\SpaciousListServiceProvider"
+    ],
+    "aliases": {},
+    "files": [
+        "start.php"
+    ],
+    "requires": []
+}
